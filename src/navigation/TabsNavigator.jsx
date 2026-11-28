@@ -1,0 +1,44 @@
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+
+import HomeNavigator from './HomeNavigator';
+import DiaryScreen from '../screens/DiaryScreen';
+import MealsScreen from '../screens/MealsScreen';
+import ProgressScreen from '../screens/ProgressScreen';
+import ProfileScreen from '../screens/ProfileScreen';
+
+const Tab = createBottomTabNavigator();
+
+export default function TabsNavigator() {
+    return (
+        <Tab.Navigator
+            screenOptions={{
+                tabBarActiveTintColor: '#397d63',
+            }}
+        >
+            <Tab.Screen
+                name="HomeTab"
+                component={HomeNavigator}
+                options={{
+                    title: 'Home',
+                    headerShown: false,
+                }}
+            />
+            <Tab.Screen
+                name="Diary"
+                component={DiaryScreen}
+            />
+            <Tab.Screen
+                name="Meals"
+                component={MealsScreen}
+            />
+            <Tab.Screen
+                name="Progress"
+                component={ProgressScreen}
+            />
+            <Tab.Screen
+                name="Profile"
+                component={ProfileScreen}
+            />
+        </Tab.Navigator>
+    );
+}
