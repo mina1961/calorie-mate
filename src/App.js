@@ -1,13 +1,16 @@
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer } from '@react-navigation/native';
 
-import TabsNavigator from './navigation/TabsNavigator';
+import { AuthProvider } from './context/AuthContext';
+import RootNavigator from './navigation/RootNavigator';
 
 export default function App() {
     return (
-        <NavigationContainer>
-            <TabsNavigator />
-            <StatusBar style="auto" />
-        </NavigationContainer>
+        <AuthProvider>
+            <NavigationContainer>
+                <RootNavigator />
+                <StatusBar style="auto" />
+            </NavigationContainer>
+        </AuthProvider>
     );
 }
