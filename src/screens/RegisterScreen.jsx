@@ -7,6 +7,7 @@ import {
     ScrollView,
     TextInput,
     ActivityIndicator,
+    KeyboardAvoidingView,
 } from 'react-native';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
@@ -51,66 +52,73 @@ export default function RegisterScreen({ navigation }) {
     }
 
     return (
-        <ScrollView contentContainerStyle={styles.container}>
-            <Text style={styles.logo}>CalorieMate</Text>
+        <KeyboardAvoidingView
+            style={{ flex: 1 }}
+            behavior="padding"
+        >
+            <ScrollView
+                contentContainerStyle={styles.container}
+                keyboardShouldPersistTaps="handled">
+                <Text style={styles.logo}>CalorieMate</Text>
 
-            <Text style={styles.subtitle}>
-                Your smart nutrition companion
-            </Text>
-
-            <Text style={styles.title}>Create an account</Text>
-
-            <TextInput
-                style={styles.input}
-                placeholder="Email address"
-                value={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoCorrect={false}
-            />
-
-            <TextInput
-                style={styles.input}
-                placeholder="Password"
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry
-            />
-
-            <TextInput
-                style={styles.input}
-                placeholder="Confirm password"
-                value={confirmPassword}
-                onChangeText={setConfirmPassword}
-                secureTextEntry
-            />
-
-            <Pressable
-                style={styles.button}
-                onPress={handleRegister}
-                disabled={isSubmitting}
-            >
-                {isSubmitting ? (
-                    <ActivityIndicator color="#fff" />
-                ) : (
-                    <Text style={styles.buttonText}>Register</Text>
-                )}
-            </Pressable>
-
-            <Pressable
-                onPress={() => navigation.navigate('Login')}
-            >
-                <Text style={styles.link}>
-                    Already have an account? Login
+                <Text style={styles.subtitle}>
+                    Your smart nutrition companion
                 </Text>
-            </Pressable>
-        </ScrollView>
+
+                <Text style={styles.title}>Create an account</Text>
+
+                <TextInput
+                    style={styles.input}
+                    placeholder="Email address"
+                    value={email}
+                    onChangeText={setEmail}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                />
+
+                <TextInput
+                    style={styles.input}
+                    placeholder="Password"
+                    value={password}
+                    onChangeText={setPassword}
+                    secureTextEntry
+                />
+
+                <TextInput
+                    style={styles.input}
+                    placeholder="Confirm password"
+                    value={confirmPassword}
+                    onChangeText={setConfirmPassword}
+                    secureTextEntry
+                />
+
+                <Pressable
+                    style={styles.button}
+                    onPress={handleRegister}
+                    disabled={isSubmitting}
+                >
+                    {isSubmitting ? (
+                        <ActivityIndicator color="#fff" />
+                    ) : (
+                        <Text style={styles.buttonText}>Register</Text>
+                    )}
+                </Pressable>
+
+                <Pressable
+                    onPress={() => navigation.navigate('Login')}
+                >
+                    <Text style={styles.link}>
+                        Already have an account? Login
+                    </Text>
+                </Pressable>
+            </ScrollView>
+        </KeyboardAvoidingView>
     );
 }
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
+        flexGrow: 1,
         justifyContent: 'center',
         padding: 24,
         backgroundColor: '#F5F8F5',

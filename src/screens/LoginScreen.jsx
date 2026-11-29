@@ -7,6 +7,8 @@ import {
     Pressable,
     Alert,
     ActivityIndicator,
+    ScrollView,
+    KeyboardAvoidingView,
 } from 'react-native';
 
 import { useAuth } from '../context/AuthContext';
@@ -38,7 +40,14 @@ export default function LoginScreen({ navigation }) {
     }
 
     return (
-        <View style={styles.container}>
+        <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior="padding"
+    >
+        <ScrollView
+            contentContainerStyle={styles.container}
+            keyboardShouldPersistTaps="handled"
+        >
             <Text style={styles.logo}>CalorieMate</Text>
 
             <Text style={styles.subtitle}>
@@ -84,16 +93,17 @@ export default function LoginScreen({ navigation }) {
                     Don't have an account? Register
                 </Text>
             </Pressable>
-        </View>
+        </ScrollView>
+        </KeyboardAvoidingView>
     );
 }
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
-        justifyContent: 'center',
-        padding: 24,
-        backgroundColor: '#F5F8F5',
-    },
+    flexGrow: 1,
+    justifyContent: 'center',
+    padding: 24,
+    backgroundColor: '#F5F8F5',
+},
     logo: {
         fontSize: 36,
         fontWeight: 'bold',
