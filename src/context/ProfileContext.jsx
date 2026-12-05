@@ -57,10 +57,21 @@ export function ProfileProvider({ children }) {
         };
     }, [userId]);
 
+    async function completeOnboarding(profileData) {
+        if (!userId) {
+            throw new Error('User is not authenticated.');
+        }
+
+        await userApi.createProfile(userId, profileData);
+
+        setProfile(profileData);
+    }
+
     const contextValue = {
         profile,
         profileLoading,
         profileError,
+        completeOnboarding,
         isOnboardingCompleted:
             profile?.onboardingCompleted === true,
     };

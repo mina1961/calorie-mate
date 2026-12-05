@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProfile } from '../../context/ProfileContext';
 
 import {
     StyleSheet,
@@ -46,10 +47,11 @@ const activityLevels = [
 
 export default function ActivityScreen({ navigation, route }) {
     const { profileData } = route.params;
-
+    const { completeOnboarding } = useProfile();
     const [activityLevel, setActivityLevel] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
-    function handleFinish() {
+    async function handleFinish() {
         if (!activityLevel) {
             Alert.alert('Error', 'Please select your activity level.');
             return;
@@ -61,7 +63,14 @@ export default function ActivityScreen({ navigation, route }) {
             onboardingCompleted: true,
         };
 
-        Alert.alert('Success', 'Profile information collected.');
+        try {
+            setIsSubmitting(true);
+            await completeOnboarding(completedProfile);
+        } catch (error) {
+            Alert.alert('Error', error.message);
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     return (
@@ -99,7 +108,7 @@ export default function ActivityScreen({ navigation, route }) {
                     style={[
                         styles.option,
                         activityLevel === item.id &&
-                            styles.selectedOption,
+                        styles.selectedOption,
                     ]}
                     onPress={() => setActivityLevel(item.id)}
                 >
@@ -148,11 +157,15 @@ export default function ActivityScreen({ navigation, route }) {
                 </Pressable>
 
                 <Pressable
-                    style={styles.finishButton}
+                    style={[
+                        styles.finishButton,
+                        isSubmitting && { opacity: 0.6 },
+                    ]}
                     onPress={handleFinish}
+                    disabled={isSubmitting}
                 >
                     <Text style={styles.finishButtonText}>
-                        Get started
+                        {isSubmitting ? 'Saving...' : 'Get started'}
                     </Text>
 
                     <Ionicons
