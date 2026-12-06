@@ -2,7 +2,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 
 import HomeNavigator from './HomeNavigator';
-import DiaryScreen from '../screens/DiaryScreen';
+import DiaryStackNavigator from './DiaryStackNavigator';
 import MealsScreen from '../screens/MealsScreen';
 import ProgressScreen from '../screens/ProgressScreen';
 import ProfileScreen from '../screens/ProfileScreen';
@@ -45,7 +45,8 @@ export default function TabsNavigator() {
             />
             <Tab.Screen
                 name="Diary"
-                component={DiaryScreen}
+                component={DiaryStackNavigator}
+                options={{ headerShown: false }}
             />
             <Tab.Screen
                 name="Meals"
