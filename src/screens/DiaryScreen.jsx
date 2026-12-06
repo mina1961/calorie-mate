@@ -1,11 +1,7 @@
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useState, useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
 
-import { useAuth } from '../context/AuthContext';
-import { foodApi } from '../api/food.api';
-import { getTodayDate } from '../utils/dateUtils';
+import { useFoodEntries } from '../hooks/useFoodEntries';
 
 const mealTypes = [
     {
@@ -31,54 +27,7 @@ const mealTypes = [
 ];
 
 export default function DiaryScreen({ navigation }) {
-    const { user } = useAuth();
-    const userId = user?.uid;
-
-    const [foodEntries, setFoodEntries] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useFocusEffect(
-        useCallback(() => {
-            let active = true;
-
-            async function loadFoodEntries() {
-                if (!userId) {
-                    setFoodEntries([]);
-                    setLoading(false);
-                    return;
-                }
-
-                try {
-                    setLoading(true);
-                    setError(null);
-
-                    const data = await foodApi.getFoodEntries(
-                        userId,
-                        getTodayDate()
-                    );
-
-                    if (active) {
-                        setFoodEntries(data);
-                    }
-                } catch (error) {
-                    if (active) {
-                        setError(error.message);
-                    }
-                } finally {
-                    if (active) {
-                        setLoading(false);
-                    }
-                }
-            }
-
-            loadFoodEntries();
-
-            return () => {
-                active = false;
-            };
-        }, [userId])
-    );
+    const { foodEntries, loading, error } = useFoodEntries();
     return (
         <ScrollView
             style={styles.screen}

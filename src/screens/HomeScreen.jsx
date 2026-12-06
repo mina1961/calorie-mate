@@ -4,12 +4,13 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useProfile } from '../context/ProfileContext';
 import { calculateCalorieGoal } from '../utils/calorieCalculator';
 import CalorieCard from '../components/CalorieCard';
+import { useFoodEntries } from '../hooks/useFoodEntries';
 
 export default function HomeScreen() {
     const { profile } = useProfile();
 
     const calorieGoal = calculateCalorieGoal(profile);
-    const consumedCalories = 0;
+    const { consumedCalories, loading, error } = useFoodEntries();
 
     return (
         <View style={styles.container}>
