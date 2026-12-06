@@ -3,6 +3,7 @@ import {
     addDoc,
     serverTimestamp,
     getDocs,
+    getDoc,
     query,
     where,
     doc,
@@ -49,6 +50,26 @@ export const foodApi = {
             ...doc.data(),
             id: doc.id,
         }));
+    },
+    async getFoodEntry(userId, entryId) {
+        const foodEntryRef = doc(
+            db,
+            'users',
+            userId,
+            'foodEntries',
+            entryId
+        );
+
+        const snapshot = await getDoc(foodEntryRef);
+
+        if (!snapshot.exists()) {
+            return null;
+        }
+
+        return {
+            ...snapshot.data(),
+            id: snapshot.id,
+        };
     },
     async updateFoodEntry(userId, entryId, foodData) {
         const foodEntryRef = doc(

@@ -137,7 +137,15 @@ export default function DiaryScreen({ navigation }) {
                         </View>
 
                         {mealEntries.map((entry) => (
-                            <View key={entry.id} style={styles.foodRow}>
+                            <Pressable
+                                key={entry.id}
+                                style={styles.foodRow}
+                                onPress={() =>
+                                    navigation.navigate('FoodDetails', {
+                                        entryId: entry.id,
+                                    })
+                                }
+                            >
                                 <View style={styles.foodInfo}>
                                     <Text style={styles.foodName}>
                                         {entry.name}
@@ -157,7 +165,7 @@ export default function DiaryScreen({ navigation }) {
                                     size={18}
                                     color="#65786D"
                                 />
-                            </View>
+                            </Pressable>
                         ))}
                     </View>
                 );
