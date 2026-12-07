@@ -14,6 +14,7 @@ import { useFocusEffect } from '@react-navigation/native';
 
 import { useAuth } from '../context/AuthContext';
 import { foodApi } from '../api/food.api';
+import { getTodayDate } from '../utils/dateUtils';
 
 export default function FoodDetailsScreen({ navigation, route }) {
     const { entryId } = route.params;
@@ -118,6 +119,7 @@ export default function FoodDetailsScreen({ navigation, route }) {
             </View>
         );
     }
+    const isReadOnly = food.date !== getTodayDate();
 
     return (
         <ScrollView
@@ -170,44 +172,53 @@ export default function FoodDetailsScreen({ navigation, route }) {
                     </Text>
                 </View>
             </View>
-            <Pressable
-                style={styles.editButton}
-                disabled={isDeleting}
-                onPress={() =>
-                    navigation.navigate('EditFood', {
-                        entryId: entryId,
-                    })
-                }
-            >
-                <Ionicons
-                    name="create-outline"
-                    size={22}
-                    color="#FFFFFF"
-                />
+            {!isReadOnly && (
+                <>
+                    <Pressable
+                        style={styles.editButton}
+                        disabled={isDeleting}
+                        onPress={() =>
+                            navigation.navigate('EditFood', {
+                                entryId: entryId,
+                            })
+                        }
+                    >
+                        <Ionicons
+                            name="create-outline"
+                            size={22}
+                            color="#FFFFFF"
+                        />
 
-                <Text style={styles.editButtonText}>
-                    Edit food
-                </Text>
-            </Pressable>
-            <Pressable
-                style={[
-                    styles.deleteButton,
-                    isDeleting && { opacity: 0.6 },
-                ]}
-                onPress={handleDelete}
-                disabled={isDeleting}
-            >
-                <Ionicons
-                    name="trash-outline"
-                    size={22}
-                    color="#C65C5C"
-                />
+                        <Text style={styles.editButtonText}>
+                            Edit food
+                        </Text>
+                    </Pressable>
+                    <Pressable
+                        style={[
+                            styles.deleteButton,
+                            isDeleting && { opacity: 0.6 },
+                        ]}
+                        onPress={handleDelete}
+                        disabled={isDeleting}
+                    >
+                        <Ionicons
+                            name="trash-outline"
+                            size={22}
+                            color="#C65C5C"
+                        />
 
-                <Text style={styles.deleteButtonText}>
-                    {isDeleting ? 'Deleting...' : 'Delete food'}
+                        <Text style={styles.deleteButtonText}>
+                            {isDeleting ? 'Deleting...' : 'Delete food'}
+                        </Text>
+                    </Pressable>
+                </>
+            )}
+            {isReadOnly && (
+                <Text style={styles.archiveText}>
+                    This entry is archived and cannot be modified.
                 </Text>
-            </Pressable>
-        </ScrollView>
+            )}
+        </ScrollView >
     );
 }
 
@@ -317,5 +328,12 @@ const styles = StyleSheet.create({
     error: {
         color: '#C65C5C',
         textAlign: 'center',
+    },
+    archiveText: {
+        fontSize: 14,
+        color: '#65786D',
+        textAlign: 'center',
+        marginTop: 24,
+        fontStyle: 'italic',
     },
 });

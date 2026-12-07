@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { foodApi } from '../api/food.api';
 import { getTodayDate } from '../utils/dateUtils';
 
-export function useFoodEntries() {
+export function useFoodEntries(date = getTodayDate()) {
     const { user } = useAuth();
     const userId = user?.uid;
 
@@ -31,7 +31,7 @@ export function useFoodEntries() {
 
                     const data = await foodApi.getFoodEntries(
                         userId,
-                        getTodayDate()
+                        date
                     );
 
                     if (active) {
@@ -53,7 +53,7 @@ export function useFoodEntries() {
             return () => {
                 active = false;
             };
-        }, [userId])
+        }, [userId, date])
     );
 
     const consumedCalories = foodEntries.reduce(

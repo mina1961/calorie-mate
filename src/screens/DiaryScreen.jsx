@@ -2,6 +2,8 @@ import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { useFoodEntries } from '../hooks/useFoodEntries';
+import { useState } from 'react';
+import { getTodayDate, changeDate } from '../utils/dateUtils';
 
 const mealTypes = [
     {
@@ -27,7 +29,26 @@ const mealTypes = [
 ];
 
 export default function DiaryScreen({ navigation }) {
-    const { foodEntries, loading, error } = useFoodEntries();
+    const [selectedDate, setSelectedDate] = useState(getTodayDate);
+
+    const { foodEntries, loading, error } =
+        useFoodEntries(selectedDate);
+
+    const isReadOnly = selectedDate !== getTodayDate();
+
+    function handlePreviousDay() {
+        setSelectedDate((currentDate) =>
+            changeDate(currentDate, -1)
+        );
+    }
+
+    function handleNextDay() {
+        setSelectedDate((currentDate) =>
+            currentDate < getTodayDate()
+                ? changeDate(currentDate, 1)
+                : currentDate
+        );
+    }
     return (
         <ScrollView
             style={styles.screen}
@@ -38,6 +59,65 @@ export default function DiaryScreen({ navigation }) {
             <Text style={styles.subtitle}>
                 Track your daily nutrition
             </Text>
+
+            <View style={styles.dateNavigator}>
+                <Pressable onPress={handlePreviousDay}>
+                    <Ionicons
+                        name="chevron-back"
+                        size={24}
+                        color="#397D63"
+                    />
+                </Pressable>
+
+                <View style={styles.dateContent}>
+                    <Ionicons
+                        name="calendar-outline"
+                        size={20}
+                        color="#397D63"
+                    />
+
+                    <Text style={styles.dateText}>
+                        {selectedDate === getTodayDate()
+                            ? 'Today'
+                            : selectedDate}
+                    </Text>
+                </View>
+
+                <Pressable
+                    onPress={handleNextDay}
+                    disabled={selectedDate === getTodayDate()}
+                >
+                    <Ionicons
+                        name="chevron-forward"
+                        size={24}
+                        color={
+                            selectedDate === getTodayDate()
+                                ? '#CCCCCC'
+                                : '#397D63'
+                        }
+                    />
+                </Pressable>
+            </View>
+
+            {isReadOnly && (
+                <View style={styles.archiveNotice}>
+                    <Ionicons
+                        name="lock-closed-outline"
+                        size={24}
+                        color="#397D63"
+                    />
+
+                    <View style={styles.archiveContent}>
+                        <Text style={styles.archiveTitle}>
+                            Archived day
+                        </Text>
+
+                        <Text style={styles.archiveText}>
+                            Past entries are read-only.
+                        </Text>
+                    </View>
+                </View>
+            )}
 
             {mealTypes.map((meal) => {
                 const mealEntries = foodEntries.filter(
@@ -71,6 +151,7 @@ export default function DiaryScreen({ navigation }) {
                             </View>
 
                             <Pressable
+                                disabled={isReadOnly}
                                 onPress={() =>
                                     navigation.navigate('AddFood', {
                                         mealType: meal.id,
@@ -80,7 +161,7 @@ export default function DiaryScreen({ navigation }) {
                                 <Ionicons
                                     name="add-circle-outline"
                                     size={28}
-                                    color="#397D63"
+                                    color={isReadOnly ? '#C5CDCA' : '#397D63'}
                                 />
                             </Pressable>
                         </View>
@@ -128,6 +209,28 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: '#F5F8F5',
     },
+    archiveNotice: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#E4EFE9',
+        borderRadius: 12,
+        padding: 16,
+        marginBottom: 24,
+        gap: 12,
+    },
+    archiveContent: {
+        flex: 1,
+    },
+    archiveTitle: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#397D63',
+    },
+    archiveText: {
+        fontSize: 12,
+        color: '#65786D',
+        marginTop: 4,
+    },
     container: {
         padding: 24,
         paddingTop: 60,
@@ -157,6 +260,26 @@ const styles = StyleSheet.create({
         backgroundColor: '#E4EFE9',
         justifyContent: 'center',
         alignItems: 'center',
+    },
+    dateNavigator: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        backgroundColor: '#FFFFFF',
+        borderRadius: 16,
+        padding: 16,
+        marginBottom: 24,
+        elevation: 2,
+    },
+    dateContent: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+    },
+    dateText: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#397D63',
     },
     mealContent: {
         flex: 1,
