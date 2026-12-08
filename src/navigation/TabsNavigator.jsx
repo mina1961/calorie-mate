@@ -51,6 +51,7 @@ export default function TabsNavigator() {
             <Tab.Screen
                 name="Meals"
                 component={MealsScreen}
+                options={{ headerShown: false }}
             />
             <Tab.Screen
                 name="Progress"
