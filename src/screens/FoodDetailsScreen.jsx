@@ -67,6 +67,13 @@ export default function FoodDetailsScreen({ navigation, route }) {
         }, [userId, entryId])
     );
     function handleDelete() {
+        if (!food || food.date !== getTodayDate()) {
+            Alert.alert(
+                'Archived entry',
+                'Past entries cannot be deleted.'
+            );
+            return;
+        }
         Alert.alert(
             'Delete food',
             'Are you sure you want to delete this food entry?',
@@ -79,6 +86,13 @@ export default function FoodDetailsScreen({ navigation, route }) {
                     text: 'Delete',
                     style: 'destructive',
                     onPress: async () => {
+                        if (!food || food.date !== getTodayDate()) {
+                            Alert.alert(
+                                'Archived entry',
+                                'Past entries cannot be deleted.'
+                            );
+                            return;
+                        }
                         try {
                             setIsDeleting(true);
 

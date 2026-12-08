@@ -14,6 +14,7 @@ import {
 
 import { useAuth } from '../context/AuthContext';
 import { foodApi } from '../api/food.api';
+import { getTodayDate } from '../utils/dateUtils';
 
 export default function EditFoodScreen({ navigation, route }) {
     const { entryId } = route.params;
@@ -29,6 +30,7 @@ export default function EditFoodScreen({ navigation, route }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [entryDate, setEntryDate] = useState(null);
 
     useEffect(() => {
         let active = true;
@@ -58,6 +60,7 @@ export default function EditFoodScreen({ navigation, route }) {
                         String(data.caloriesPer100g)
                     );
                     setMealType(data.mealType);
+                    setEntryDate(data.date);
                 }
             } catch (error) {
                 if (active) {
@@ -84,6 +87,13 @@ export default function EditFoodScreen({ navigation, route }) {
         quantityValue * caloriesValue / 100;
 
     async function handleSave() {
+        if (entryDate !== getTodayDate()) {
+            Alert.alert(
+                'Archived entry',
+                'Past entries cannot be modified.'
+            );
+            return;
+        }
         if (!name.trim()) {
             Alert.alert('Error', 'Please enter a food name.');
             return;
@@ -155,7 +165,15 @@ export default function EditFoodScreen({ navigation, route }) {
             </View>
         );
     }
-
+    if (entryDate !== getTodayDate()) {
+        return (
+            <View style={styles.center}>
+                <Text style={styles.error}>
+                    This entry is archived and cannot be modified.
+                </Text>
+            </View>
+        );
+    }
     return (
         <KeyboardAvoidingView
             style={styles.screen}
