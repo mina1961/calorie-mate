@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, RefreshControl, } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { useFoodEntries } from '../hooks/useFoodEntries';
@@ -31,7 +31,8 @@ const mealTypes = [
 export default function DiaryScreen({ navigation }) {
     const [selectedDate, setSelectedDate] = useState(getTodayDate);
 
-    const { foodEntries, loading, error } =
+    const { foodEntries, loading, error, refreshing,
+        refresh, } =
         useFoodEntries(selectedDate);
 
     const isReadOnly = selectedDate !== getTodayDate();
@@ -53,6 +54,14 @@ export default function DiaryScreen({ navigation }) {
         <ScrollView
             style={styles.screen}
             contentContainerStyle={styles.container}
+            refreshControl={
+                <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={refresh}
+                    colors={['#397D63']}
+                    tintColor="#397D63"
+                />
+            }
         >
             <Text style={styles.title}>Food Diary</Text>
 
@@ -119,7 +128,34 @@ export default function DiaryScreen({ navigation }) {
                 </View>
             )}
 
-            {mealTypes.map((meal) => {
+            {loading ? (
+                <View style={styles.statusContainer}>
+                    <ActivityIndicator
+                        size="large"
+                        color="#397D63"
+                    />
+
+                    <Text style={styles.statusText}>
+                        Loading food entries...
+                    </Text>
+                </View>
+            ) : error ? (
+                <View style={styles.statusContainer}>
+                    <Ionicons
+                        name="alert-circle-outline"
+                        size={32}
+                        color="#C65C5C"
+                    />
+
+                    <Text style={styles.errorText}>
+                        Unable to load food entries.
+                    </Text>
+
+                    <Text style={styles.statusText}>
+                        Please try again.
+                    </Text>
+                </View>
+            ) : mealTypes.map((meal) => {
                 const mealEntries = foodEntries.filter(
                     (entry) => entry.mealType === meal.id
                 );
@@ -325,5 +361,23 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: '600',
         color: '#397D63',
+    },
+    statusContainer: {
+        minHeight: 180,
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 24,
+        gap: 12,
+    },
+    statusText: {
+        fontSize: 14,
+        color: '#65786D',
+        textAlign: 'center',
+    },
+    errorText: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#C65C5C',
+        textAlign: 'center',
     },
 });
