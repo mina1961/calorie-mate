@@ -8,17 +8,31 @@ import {
     ActivityIndicator,
     TextInput,
     Pressable,
+    ScrollView,
 } from 'react-native';
 
 import { Ionicons } from '@expo/vector-icons';
 
 import { foodsApi } from '../api/foods.api';
 
+const categories = [
+    { id: 'all', title: 'All' },
+    { id: 'fruits', title: 'Fruits' },
+    { id: 'vegetables', title: 'Vegetables' },
+    { id: 'meat', title: 'Meat' },
+    { id: 'fish', title: 'Fish' },
+    { id: 'dairy', title: 'Dairy & Eggs' },
+    { id: 'grains', title: 'Grains' },
+    { id: 'nuts', title: 'Nuts & Seeds' },
+    { id: 'drinks', title: 'Drinks' },
+];
+
 export default function MealsScreen() {
     const [foods, setFoods] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [searchQuery, setSearchQuery] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState('all');
 
     useEffect(() => {
         let active = true;
@@ -51,11 +65,17 @@ export default function MealsScreen() {
         };
     }, []);
 
-    const filteredFoods = foods.filter((food) =>
-        food.name.toLowerCase().includes(
-            searchQuery.trim().toLowerCase()
-        )
-    );
+    const filteredFoods = foods.filter((food) => {
+        const matchesSearch = food.name
+            .toLowerCase()
+            .includes(searchQuery.trim().toLowerCase());
+
+        const matchesCategory =
+            selectedCategory === 'all' ||
+            food.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+    });
 
     return (
         <View style={styles.container}>
@@ -92,6 +112,35 @@ export default function MealsScreen() {
                     </Pressable>
                 )}
             </View>
+
+            <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                style={styles.categoriesScroll}
+                contentContainerStyle={styles.categoriesContainer}
+            >
+                {categories.map((category) => (
+                    <Pressable
+                        key={category.id}
+                        onPress={() => setSelectedCategory(category.id)}
+                        style={[
+                            styles.categoryButton,
+                            selectedCategory === category.id &&
+                            styles.activeCategoryButton,
+                        ]}
+                    >
+                        <Text
+                            style={[
+                                styles.categoryButtonText,
+                                selectedCategory === category.id &&
+                                styles.activeCategoryButtonText,
+                            ]}
+                        >
+                            {category.title}
+                        </Text>
+                    </Pressable>
+                ))}
+            </ScrollView>
             {loading ? (
                 <ActivityIndicator
                     size="large"
@@ -108,7 +157,7 @@ export default function MealsScreen() {
                     contentContainerStyle={styles.list}
                     ListEmptyComponent={
                         <Text style={styles.subtitle}>
-                            {searchQuery.trim()
+                            {searchQuery.trim() || selectedCategory !== 'all'
                                 ? 'No matching foods found.'
                                 : 'No foods available.'}
                         </Text>
@@ -162,13 +211,42 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         paddingVertical: 12,
         marginBottom: 20,
-        gap: 10,
+        gap: 8,
     },
     searchInput: {
         flex: 1,
         fontSize: 16,
         color: '#33443B',
         padding: 0,
+    },
+    categoriesScroll: {
+        flexGrow: 0,
+        flexShrink: 0,
+        height: 44,
+        marginBottom: 20,
+    },
+    categoriesContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+        paddingRight: 8,
+    },
+    categoryButton: {
+        backgroundColor: '#E4EFE9',
+        paddingHorizontal: 16,
+        paddingVertical: 10,
+        borderRadius: 20,
+    },
+    activeCategoryButton: {
+        backgroundColor: '#397D63',
+    },
+    categoryButtonText: {
+        fontSize: 14,
+        fontWeight: '600',
+        color: '#397D63',
+    },
+    activeCategoryButtonText: {
+        color: '#FFFFFF',
     },
     list: {
         paddingBottom: 24,
