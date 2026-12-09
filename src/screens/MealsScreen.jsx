@@ -27,7 +27,7 @@ const categories = [
     { id: 'drinks', title: 'Drinks' },
 ];
 
-export default function MealsScreen() {
+export default function MealsScreen({ navigation }) {
     const [foods, setFoods] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -163,7 +163,14 @@ export default function MealsScreen() {
                         </Text>
                     }
                     renderItem={({ item }) => (
-                        <View style={styles.card}>
+                        <Pressable
+                            style={styles.card}
+                            onPress={() =>
+                                navigation.navigate('CatalogFoodDetails', {
+                                    food: item,
+                                })
+                            }
+                        >
                             <Text style={styles.foodName}>
                                 {item.name}
                             </Text>
@@ -175,7 +182,7 @@ export default function MealsScreen() {
                             <Text style={styles.calories}>
                                 {item.caloriesPer100g} kcal / 100 g
                             </Text>
-                        </View>
+                        </Pressable>
                     )}
                 />
             )}

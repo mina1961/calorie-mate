@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import HomeNavigator from './HomeNavigator';
 import DiaryStackNavigator from './DiaryStackNavigator';
-import MealsScreen from '../screens/MealsScreen';
+import MealsStackNavigator from './MealsStackNavigator';
 import ProgressScreen from '../screens/ProgressScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 
@@ -50,7 +50,7 @@ export default function TabsNavigator() {
             />
             <Tab.Screen
                 name="Meals"
-                component={MealsScreen}
+                component={MealsStackNavigator}
                 options={{ headerShown: false }}
             />
             <Tab.Screen
