@@ -6,7 +6,11 @@ import {
     StyleSheet,
     FlatList,
     ActivityIndicator,
+    TextInput,
+    Pressable,
 } from 'react-native';
+
+import { Ionicons } from '@expo/vector-icons';
 
 import { foodsApi } from '../api/foods.api';
 
@@ -14,6 +18,7 @@ export default function MealsScreen() {
     const [foods, setFoods] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [searchQuery, setSearchQuery] = useState('');
 
     useEffect(() => {
         let active = true;
@@ -46,6 +51,12 @@ export default function MealsScreen() {
         };
     }, []);
 
+    const filteredFoods = foods.filter((food) =>
+        food.name.toLowerCase().includes(
+            searchQuery.trim().toLowerCase()
+        )
+    );
+
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Meals</Text>
@@ -54,6 +65,33 @@ export default function MealsScreen() {
                 Find the right food for your day.
             </Text>
 
+            <View style={styles.searchContainer}>
+                <Ionicons
+                    name="search-outline"
+                    size={22}
+                    color="#397D63"
+                />
+
+                <TextInput
+                    style={styles.searchInput}
+                    placeholder="Search foods..."
+                    placeholderTextColor="#65786D"
+                    value={searchQuery}
+                    onChangeText={setSearchQuery}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                />
+
+                {searchQuery.length > 0 && (
+                    <Pressable onPress={() => setSearchQuery('')}>
+                        <Ionicons
+                            name="close-circle-outline"
+                            size={22}
+                            color="#65786D"
+                        />
+                    </Pressable>
+                )}
+            </View>
             {loading ? (
                 <ActivityIndicator
                     size="large"
@@ -65,12 +103,14 @@ export default function MealsScreen() {
                 </Text>
             ) : (
                 <FlatList
-                    data={foods}
+                    data={filteredFoods}
                     keyExtractor={(item) => item.id}
                     contentContainerStyle={styles.list}
                     ListEmptyComponent={
                         <Text style={styles.subtitle}>
-                            No foods available.
+                            {searchQuery.trim()
+                                ? 'No matching foods found.'
+                                : 'No foods available.'}
                         </Text>
                     }
                     renderItem={({ item }) => (
@@ -111,6 +151,24 @@ const styles = StyleSheet.create({
         color: '#65786D',
         marginTop: 6,
         marginBottom: 24,
+    },
+    searchContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#FFFFFF',
+        borderWidth: 1,
+        borderColor: '#E4EFE9',
+        borderRadius: 12,
+        paddingHorizontal: 16,
+        paddingVertical: 12,
+        marginBottom: 20,
+        gap: 10,
+    },
+    searchInput: {
+        flex: 1,
+        fontSize: 16,
+        color: '#33443B',
+        padding: 0,
     },
     list: {
         paddingBottom: 24,
