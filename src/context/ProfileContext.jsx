@@ -67,14 +67,32 @@ export function ProfileProvider({ children }) {
         setProfile(profileData);
     }
 
+
+    async function updateProfile(profileData) {
+        if (!userId) {
+            throw new Error('User is not authenticated.');
+        }
+
+        await userApi.updateProfile(userId, profileData);
+
+        setProfile(previousProfile => ({
+            ...previousProfile,
+            ...profileData,
+        }));
+    }
+
+
+
     const contextValue = {
         profile,
         profileLoading,
         profileError,
         completeOnboarding,
+        updateProfile,
         isOnboardingCompleted:
             profile?.onboardingCompleted === true,
     };
+
 
     return (
         <ProfileContext.Provider value={contextValue}>
