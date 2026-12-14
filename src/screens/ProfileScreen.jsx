@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { useState } from 'react';
 import EditProfileModal from '../components/EditProfileModal';
+import ProfilePhoto from '../components/ProfilePhoto';
 
 import { useAuth } from '../context/AuthContext';
 import { useProfile } from '../context/ProfileContext';
@@ -52,7 +53,9 @@ export default function ProfileScreen() {
             showsVerticalScrollIndicator={false}
         >
             <Text style={styles.title}>My Profile</Text>
-
+            {user?.uid && (
+                <ProfilePhoto key={user.uid} uid={user.uid} />
+            )}
 
             <Text style={styles.profileName}>
                 {profile?.displayName}
