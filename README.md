@@ -1,6 +1,11 @@
 # CalorieMate
 
-**Android APK** · Pending upload. Replace this line with the public download link before submission.
+## 📱 Download Android APK
+
+[Download CalorieMate for Android](https://expo.dev/artifacts/eas/n3TqubSZbyumD1-w83m1WJ3CGo6hW6e7-d3ZzMX3NVg.apk)
+
+The application can be installed directly on an Android device.
+Expo Go is not required.
 
 CalorieMate is a React Native nutrition diary built for the SoftUni React Native exam. It uses Expo SDK 58, Firebase Authentication and Cloud Firestore.
 
