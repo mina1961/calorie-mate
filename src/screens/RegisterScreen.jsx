@@ -1,5 +1,6 @@
 import {
     StyleSheet,
+    Switch,
     View,
     Text,
     Pressable,
@@ -9,7 +10,7 @@ import {
     ActivityIndicator,
     KeyboardAvoidingView,
 } from 'react-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
 export default function RegisterScreen({ navigation }) {
@@ -19,6 +20,12 @@ export default function RegisterScreen({ navigation }) {
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const [showPassword, setShowPassword] = useState(false);
+
+    useEffect(() => {
+        return navigation.addListener('blur', () => setShowPassword(false));
+    }, [navigation]);
 
     async function handleRegister() {
         if (!email.trim() || !password || !confirmPassword) {
@@ -82,7 +89,9 @@ export default function RegisterScreen({ navigation }) {
                     placeholder="Password"
                     value={password}
                     onChangeText={setPassword}
-                    secureTextEntry
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    secureTextEntry={!showPassword}
                 />
 
                 <TextInput
@@ -90,8 +99,21 @@ export default function RegisterScreen({ navigation }) {
                     placeholder="Confirm password"
                     value={confirmPassword}
                     onChangeText={setConfirmPassword}
-                    secureTextEntry
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    secureTextEntry={!showPassword}
                 />
+                <View style={styles.visibilityRow}>
+                    <Text style={styles.visibilityLabel}>Show both passwords</Text>
+                    <Switch
+                        accessibilityLabel="Show both passwords"
+                        value={showPassword}
+                        onValueChange={setShowPassword}
+                        disabled={isSubmitting}
+                        trackColor={{ false: '#B9C9C1', true: '#397D63' }}
+                        thumbColor="#FFFFFF"
+                    />
+                </View>
 
                 <Pressable
                     style={styles.button}
@@ -117,6 +139,15 @@ export default function RegisterScreen({ navigation }) {
     );
 }
 const styles = StyleSheet.create({
+    visibilityRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        minHeight: 48,
+        marginTop: -8,
+        marginBottom: 8,
+    },
+    visibilityLabel: { flexShrink: 1, fontSize: 15, color: '#24352D' },
     container: {
         flexGrow: 1,
         justifyContent: 'center',

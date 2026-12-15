@@ -1,6 +1,7 @@
 import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
+    sendPasswordResetEmail,
     signOut,
 } from 'firebase/auth';
 
@@ -17,6 +18,10 @@ export const authApi = {
         return signInWithEmailAndPassword(
             auth, email, password
         );
+    },
+
+    resetPassword(email) {
+        return sendPasswordResetEmail(auth, email);
     },
 
     logout() {

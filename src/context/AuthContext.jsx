@@ -34,6 +34,7 @@ export function AuthProvider({ children }) {
         isAuthenticated: !!user,
         register: authApi.register,
         login: authApi.login,
+        resetPassword: authApi.resetPassword,
         logout: authApi.logout,
     };
 
