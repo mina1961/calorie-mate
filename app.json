@@ -29,7 +29,8 @@
           "photosPermission": "Choose a profile photo for CalorieMate.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "expo-status-bar"
     ]
   }
 }
